@@ -23,6 +23,8 @@ spec:
           value: "TRUE"
         - name: VERSION
           value: "1.21.1"
+        - name: MOTD
+          value: "rossbacs SamR ops4"
         volumeMounts:
         - name: mc-world
           mountPath: /data
