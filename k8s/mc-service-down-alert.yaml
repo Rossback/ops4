@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: minecraft-down-alert
+  namespace: monitoring
+spec:
+  groups:
+  - name: minecraft.rules
+    rules:
+    - alert: MinecraftDown
+      expr: kube_pod_status_ready{pod=~"minecraft.*",condition="true"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Minecraft server is down"
+        description: "The Minecraft pod is not ready. Players cannot connect."

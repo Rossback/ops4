@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: low-disk-space-alert
+  namespace: monitoring
+spec:
+  groups:
+  - name: node.rules
+    rules:
+    - alert: LowDiskSpace
+      expr: (1 - (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"})) * 100 > 80
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Low disk space on node"
+        description: "Disk usage is above 80%. Risk of world/save corruption."
